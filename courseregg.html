@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Course Registration Portal</title>
+<link rel="stylesheet" href="courseregg.css">
+<script src="courseregg.js" defer></script>
+<script src="loginpage.js"></script>
+</head>
+<body>
+      
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">Glorious Vision University • Student Course Registration Portal</div>
+      <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="loginpage.html" class="">Login</a>
+      </div>
+    </div>
+  </nav>
+
+<div class="container">
+    <h1>Course Registration Form</h1>
+    <h2>Student Information</h2>
+    <div class="form-section">
+        <label>Name</label>
+        <input type="text" id="name" placeholder="e.g. DUKE DONALD ETIM" />
+        
+        <label>Matric Number</label>
+         <input type="text" id="matric" placeholder="e.g. GVU/CSC/22/001" />
+        <label>College</label>
+        <select id="college">
+            <option value="">Select College</option>
+            <option value="College of Management and social sciences">College of Management and social sciences</option>
+            <option value="College of Basic Health and Applied Sciences">College of Basic Health and Applied Sciences</option>
+            <option value="College of Computing">College of Computing</option>
+            <option value="College of Humanities">College of Humanities</option>
+            <option value="College of Law">College of Law</option>
+
+        </select>
+        <label>Department/Course of Study</label>
+        <select id="department"> <option value="">Select Department</option></select>
+        
+        <label>Academic Level</label>
+        <select id="level">
+            <option value="">Select Level</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="300">300</option>
+            <option value="400">400</option>
+            <option value="500">500</option>
+        </select>
+        <label>Academic Semester</label>
+        <select id="semester">
+            <option value="">Select Semester</option>
+            <option value="First Semester">First Semester</option>
+            <option value="Second Semester">Second Semester</option>
+        </select>
+        <label>Academic Session</label>
+        <input type="text" id="session" placeholder="e.g. 2024/2025" />
+
+        <label>Program Of Study</label>
+        <input type="text" id="program" placeholder="e.g. Degree" />
+
+        <label>Upload Passport</label>
+        
+        <input type="file" id="passport" accept="image/*">
+        <img id="passport-preview" alt="Passport Preview">
+        <p>Upload a clear recent Passport</p>
+    </div>
+
+
+
+    <div id="courses-section" class="form-section" style="display:none;">
+        <h3>SELECT COURSES</h3>
+        <table id="courses-table">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th>COURSE CODE</th>
+                    <th>COURSE TITLE</th>
+                    <th>COURSE UNIT</th>
+                    <th>COURSE STATUS</th>
+                    <th>SELECT</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <p><strong>Total Units:</strong> <span id="total-units">0</span></p>
+    </div>
+
+    <button class="btn" id="review-btn">Review</button>
+
+
+</div>
+
+<div class="container">
+    <div class="review-section" id="review-section">
+        <div class="header">
+            <div>
+                <div class="brand-header">
+                <div class="logo"><img src="data:image/jpeg;base64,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" alt="School Logo"></div>
+                <div class="brand-text">
+                <h2 class="title">GLORIOUS VISION UNIVERSITY, OGWA EDO STATE</h2>
+                <p class="subtitle1">TO NUTURE FOR DISCIPLINE AND EXCELLENCE</p>
+                <p class="subtitle">COURSE REGISTRATION FORM</p>
+            </div></div></div>
+            <div class="passport-box" ><img id="review-passport" src="" ></div>
+        </div>
+        <table class="student-info">
+            <tr>
+                <td><strong>NAME:</strong></td>
+                <td id="r-name">--</td>
+            </tr>
+            <tr>
+                <td><strong>MATRIC NUMBER:</strong></td>
+                <td id="r-matric">--</td>
+            </tr>
+            <tr>
+                <td><strong>COLLEGE:</strong></td>
+                <td id="r-college">--</td>
+            </tr>
+            <tr>
+                <td><strong>DEPARTMENT/COURSE OF STUDY:</strong></td>
+                <td id="r-department">--</td>
+            </tr>
+            <tr>
+                <td><strong>ACADEMIC LEVEL:</strong></td>
+                <td id="r-level">--</td>
+            </tr>
+            <tr>
+                <td><strong>ACADEMIC SEMESTER:</strong></td>
+                <td id="r-semester">--</td>
+            </tr>
+            <tr>
+                <td><strong>ACADEMIC SESSION:</strong></td>
+                <td id="r-session">--</td>
+            </tr>
+            <tr>
+                <td><strong>PROGRAM OF STUDY:</strong></td>
+                <td id="r-program">--</td>
+            </tr>
+        </table>
+
+        <h3>COURSES</h3>
+        <table>
+            <thead>
+                <tr>
+                     <th>S/N</th>
+                    <th>COURSE CODE</th>
+                    <th>COURSE TITLE</th>
+                    <th>COURSE UNIT</th>
+                    <th>COURSE STATUS</th>
+                    <th>LECTURER'S SIGNATURE</th>
+                </tr>
+            </thead>
+            <tbody id="r-courses"></tbody>
+        </table>
+        <p><strong>Total Units:</strong> <span id="r-total"></span></p>
+
+        <div class="sig-row">
+        <div class="sig"><label><span>Student's Signature / Date</span></label><div class="line"></div></div>
+        <div class="sig"><label><span>College Officer / Date</span></label><div class="line"></div></div>
+        <div class="sig"><label><span>Course Adviser / Date</span></label><div class="line"></div></div>
+        <div class="sig"><label> <span>Head Of Department/ Date</span></label><div class="line"></div></div>
+        <div class="sig"><label><span>Examination and Recult Coordinator/ Date</span></label><div class="line"></div></div>
+      </div>
+
+    </div>
+    <button class="btn" id="download-btn" style="display:none;">Download PDF</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    
+</body>
+</html>

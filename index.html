@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Registration Login</title>
+  <link rel="stylesheet" href="loginpage.css">
+
+</head>
+<body>
+  <div class="login-container">
+    <h2>Student Login</h2>
+    <form onsubmit="login(event)">
+      <div class="form-group">
+        <label for="matric">Matric Number</label>
+        <input type="text" id="matric" placeholder="Enter Matric Number" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter Password" required>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <p id="error-msg"></p>
+  </div>
+
+  <script src="loginpage.js"></script>
+
+</body>
+</html>
